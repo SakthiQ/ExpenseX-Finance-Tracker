@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "ExpenseX"
+description = "A privacy-first personal finance dashboard that helps one person understand spending, compare financial cycles, and act on explainable insights."
+version = "1.0.0"
+id = "artifacts/expensex"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23163
+
+[services.development]
+run = "pnpm --filter @workspace/expensex run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/expensex", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/expensex/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23163"
+BASE_PATH = "/"

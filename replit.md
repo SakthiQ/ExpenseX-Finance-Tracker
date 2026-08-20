@@ -1,6 +1,6 @@
-# [Project name]
+# ExpenseX
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+ExpenseX is a privacy-first personal finance dashboard for understanding spending, salary cycles, and safe-to-spend money.
 
 ## Run & Operate
 
@@ -19,18 +19,26 @@ _Replace the heading above with the project's name, and this line with one sente
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS + generated React Query hooks
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/expensex/src/` — routed frontend and shared finance UI
+- `artifacts/api-server/src/routes/expensex.ts` — dashboard and transaction API
+- `lib/api-spec/openapi.yaml` — source of truth for API contracts
+- `lib/db/src/schema/expensex.ts` — PostgreSQL schema
+- `docs/implementation-plan.md` — product architecture and milestone plan
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Keep the app single-user and local-first; no auth, bank integrations, or external financial data.
+- Use deterministic dashboard calculations and seeded merchant-like sample data before adding optional AI.
+- Store money in PostgreSQL numeric columns and convert to numbers only at API presentation boundaries.
+- Use the shared Express API server and generated OpenAPI hooks rather than adding a second backend.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+ExpenseX currently supports a dashboard, transaction CRUD, search/filtering, category and account lookups, salary-cycle summaries, safe-to-spend guidance, spending breakdowns, explainable insights, analytics, recurring review, budgets, settings, export, and local preference management.
 
 ## User preferences
 

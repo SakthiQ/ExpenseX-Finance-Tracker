@@ -1,0 +1,1 @@
+- [ExpenseX architecture](expensex-decisions.md) — keep personal finance logic deterministic, explainable, local-first, and single-user.
